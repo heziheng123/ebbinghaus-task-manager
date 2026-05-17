@@ -2,6 +2,7 @@ import {
     App,
     Notice,
     Plugin,
+    TFile,
     WorkspaceLeaf,
     moment
 } from 'obsidian';
@@ -14,9 +15,15 @@ import { AddContentModal } from './modals/add-content-modal';
 import { EbbinghausView } from './views/ebb-view';
 import { EbbinghausDashboardWidget } from './widgets/dashboard-widget';
 
+const DATA_FILENAME = 'ebbinghaus-data.json';
+
 export default class EbbinghausPlugin extends Plugin {
     settings: EbbinghausPluginData;
     dashboardWidgets: Set<EbbinghausDashboardWidget> = new Set();
+
+    get dataFilePath(): string {
+        return DATA_FILENAME;
+    }
 
     get undoStack(): UndoEntry[] {
         return this.settings.savedUndoStack;
@@ -164,7 +171,31 @@ export default class EbbinghausPlugin extends Plugin {
     }
 
     async loadSettings() {
-        const data = await this.loadData();
+        let data: EbbinghausPluginData | null = null;
+        let didMigrate = false;
+
+        const dataFile = this.app.vault.getAbstractFileByPath(this.dataFilePath) as TFile;
+        if (dataFile) {
+            try {
+                const content = await this.app.vault.read(dataFile);
+                data = JSON.parse(content) as EbbinghausPluginData;
+            } catch (err) {
+                console.error('[Ebbinghaus] 读取外部数据文件失败，尝试从默认位置加载:', err);
+            }
+        }
+
+        if (!data) {
+            try {
+                const legacyData = await this.loadData();
+                if (legacyData && Object.keys(legacyData).length > 0) {
+                    data = legacyData as EbbinghausPluginData;
+                    didMigrate = true;
+                }
+            } catch (err) {
+                console.error('[Ebbinghaus] 从默认位置加载也失败:', err);
+            }
+        }
+
         this.settings = Object.assign({}, DEFAULT_DATA, data || {});
         if (!this.settings.complexityConfigs || typeof this.settings.complexityConfigs !== 'object') {
             this.settings.complexityConfigs = { ...DEFAULT_COMPLEXITY_CONFIGS };
@@ -189,6 +220,14 @@ export default class EbbinghausPlugin extends Plugin {
         }
         if (!this.settings.tagColors) this.settings.tagColors = {};
         this.migrateLegacyData();
+
+        if (didMigrate) {
+            try {
+                await this.writeDataToFile(this.settings);
+            } catch (err) {
+                console.error('[Ebbinghaus] 数据迁移到新位置失败:', err);
+            }
+        }
     }
 
     private migrateLegacyData() {
@@ -341,12 +380,13 @@ export default class EbbinghausPlugin extends Plugin {
 
         if (migrated) {
             this.saveData(this.settings).catch(err => console.error('Ebbinghaus: 数据迁移保存失败', err));
+            this.writeDataToFile(this.settings).catch(err => console.error('Ebbinghaus: 迁移数据写入新位置失败', err));
         }
     }
 
     async saveSettings() {
         try {
-            await this.saveData(this.settings);
+            await this.writeDataToFile(this.settings);
         } catch (err) {
             console.error('Ebbinghaus: 保存设置失败', err);
             return;
@@ -354,6 +394,17 @@ export default class EbbinghausPlugin extends Plugin {
         invalidateTaskRoundsCache();
         this.refreshAllDashboards();
         this.refreshView();
+    }
+
+    private async writeDataToFile(data: EbbinghausPluginData): Promise<void> {
+        const json = JSON.stringify(data, null, 2);
+        const filePath = this.dataFilePath;
+        const existingFile = this.app.vault.getAbstractFileByPath(filePath) as TFile;
+        if (existingFile) {
+            await this.app.vault.modify(existingFile, json);
+        } else {
+            await this.app.vault.create(filePath, json);
+        }
     }
 
     registerDashboardWidget(widget: EbbinghausDashboardWidget) {
@@ -391,7 +442,7 @@ export default class EbbinghausPlugin extends Plugin {
             this.settings.savedUndoStack.pop();
         }
         invalidateTaskRoundsCache();
-        await this.saveData(this.settings);
+        await this.writeDataToFile(this.settings);
         this.refreshAllDashboards();
         this.refreshView();
     }
