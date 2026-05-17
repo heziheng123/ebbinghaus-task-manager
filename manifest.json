@@ -1,11 +1,10 @@
 {
-	"id": "sample-plugin",
-	"name": "Sample Plugin",
+	"id": "ebbinghaus-task-manager",
+	"name": "Ebbinghaus Task Manager",
 	"version": "1.0.0",
 	"minAppVersion": "0.15.0",
-	"description": "Demonstrates some of the capabilities of the Obsidian API.",
-	"author": "Obsidian",
-	"authorUrl": "https://obsidian.md",
-	"fundingUrl": "https://obsidian.md/pricing",
+	"description": "基于艾宾浩斯遗忘曲线的复习任务管理器。",
+	"author": "zihenghe",
+	"authorUrl": "",
 	"isDesktopOnly": false
 }

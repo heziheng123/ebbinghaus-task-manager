@@ -1,0 +1,593 @@
+{
+  "inputs": {
+    "src/types.ts": {
+      "bytes": 3891,
+      "imports": [
+        {
+          "path": "obsidian",
+          "kind": "import-statement",
+          "external": true
+        }
+      ],
+      "format": "esm"
+    },
+    "src/utils.ts": {
+      "bytes": 5755,
+      "imports": [
+        {
+          "path": "src/types.ts",
+          "kind": "import-statement",
+          "original": "./types"
+        },
+        {
+          "path": "obsidian",
+          "kind": "import-statement",
+          "external": true
+        }
+      ],
+      "format": "esm"
+    },
+    "src/utils/scheduler.ts": {
+      "bytes": 18257,
+      "imports": [
+        {
+          "path": "obsidian",
+          "kind": "import-statement",
+          "external": true
+        },
+        {
+          "path": "src/types.ts",
+          "kind": "import-statement",
+          "original": "../types"
+        },
+        {
+          "path": "src/utils.ts",
+          "kind": "import-statement",
+          "original": "../utils"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/settings.ts": {
+      "bytes": 9685,
+      "imports": [
+        {
+          "path": "obsidian",
+          "kind": "import-statement",
+          "external": true
+        },
+        {
+          "path": "src/types.ts",
+          "kind": "import-statement",
+          "original": "./types"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/modals/task-preview-modal.ts": {
+      "bytes": 7181,
+      "imports": [
+        {
+          "path": "obsidian",
+          "kind": "import-statement",
+          "external": true
+        },
+        {
+          "path": "../types",
+          "kind": "import-statement",
+          "external": true
+        },
+        {
+          "path": "src/utils/scheduler.ts",
+          "kind": "import-statement",
+          "original": "../utils/scheduler"
+        },
+        {
+          "path": "src/utils.ts",
+          "kind": "import-statement",
+          "original": "../utils"
+        },
+        {
+          "path": "src/modals/add-content-modal.ts",
+          "kind": "import-statement",
+          "original": "./add-content-modal"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/modals/add-content-modal.ts": {
+      "bytes": 8026,
+      "imports": [
+        {
+          "path": "obsidian",
+          "kind": "import-statement",
+          "external": true
+        },
+        {
+          "path": "src/types.ts",
+          "kind": "import-statement",
+          "original": "../types"
+        },
+        {
+          "path": "src/utils.ts",
+          "kind": "import-statement",
+          "original": "../utils"
+        },
+        {
+          "path": "src/modals/task-preview-modal.ts",
+          "kind": "import-statement",
+          "original": "./task-preview-modal"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/views/inbox-panel.ts": {
+      "bytes": 22906,
+      "imports": [
+        {
+          "path": "obsidian",
+          "kind": "import-statement",
+          "external": true
+        },
+        {
+          "path": "src/types.ts",
+          "kind": "import-statement",
+          "original": "../types"
+        },
+        {
+          "path": "src/utils.ts",
+          "kind": "import-statement",
+          "original": "../utils"
+        },
+        {
+          "path": "src/utils/scheduler.ts",
+          "kind": "import-statement",
+          "original": "../utils/scheduler"
+        },
+        {
+          "path": "src/modals/task-preview-modal.ts",
+          "kind": "import-statement",
+          "original": "../modals/task-preview-modal"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/ui/shared-ui.ts": {
+      "bytes": 30134,
+      "imports": [
+        {
+          "path": "obsidian",
+          "kind": "import-statement",
+          "external": true
+        },
+        {
+          "path": "../types",
+          "kind": "import-statement",
+          "external": true
+        },
+        {
+          "path": "src/utils.ts",
+          "kind": "import-statement",
+          "original": "../utils"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/utils/round-manager.ts": {
+      "bytes": 5625,
+      "imports": [
+        {
+          "path": "src/types.ts",
+          "kind": "import-statement",
+          "original": "../types"
+        },
+        {
+          "path": "obsidian",
+          "kind": "import-statement",
+          "external": true
+        },
+        {
+          "path": "src/utils.ts",
+          "kind": "import-statement",
+          "original": "../utils"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/modals/round-manager-modal.ts": {
+      "bytes": 25191,
+      "imports": [
+        {
+          "path": "obsidian",
+          "kind": "import-statement",
+          "external": true
+        },
+        {
+          "path": "src/types.ts",
+          "kind": "import-statement",
+          "original": "../types"
+        },
+        {
+          "path": "src/utils.ts",
+          "kind": "import-statement",
+          "original": "../utils"
+        },
+        {
+          "path": "src/utils/round-manager.ts",
+          "kind": "import-statement",
+          "original": "../utils/round-manager"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/views/ebb-view.ts": {
+      "bytes": 44823,
+      "imports": [
+        {
+          "path": "obsidian",
+          "kind": "import-statement",
+          "external": true
+        },
+        {
+          "path": "src/types.ts",
+          "kind": "import-statement",
+          "original": "../types"
+        },
+        {
+          "path": "src/utils.ts",
+          "kind": "import-statement",
+          "original": "../utils"
+        },
+        {
+          "path": "src/utils/scheduler.ts",
+          "kind": "import-statement",
+          "original": "../utils/scheduler"
+        },
+        {
+          "path": "src/views/inbox-panel.ts",
+          "kind": "import-statement",
+          "original": "./inbox-panel"
+        },
+        {
+          "path": "src/ui/shared-ui.ts",
+          "kind": "import-statement",
+          "original": "../ui/shared-ui"
+        },
+        {
+          "path": "src/modals/round-manager-modal.ts",
+          "kind": "import-statement",
+          "original": "../modals/round-manager-modal"
+        },
+        {
+          "path": "src/utils/round-manager.ts",
+          "kind": "import-statement",
+          "original": "../utils/round-manager"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/utils/outline.ts": {
+      "bytes": 11498,
+      "imports": [
+        {
+          "path": "../types",
+          "kind": "import-statement",
+          "external": true
+        },
+        {
+          "path": "obsidian",
+          "kind": "import-statement",
+          "external": true
+        }
+      ],
+      "format": "esm"
+    },
+    "src/modals/outline-management-modal.ts": {
+      "bytes": 21018,
+      "imports": [
+        {
+          "path": "obsidian",
+          "kind": "import-statement",
+          "external": true
+        },
+        {
+          "path": "../types",
+          "kind": "import-statement",
+          "external": true
+        },
+        {
+          "path": "src/utils/outline.ts",
+          "kind": "import-statement",
+          "original": "../utils/outline"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/modals/outline-add-task-modal.ts": {
+      "bytes": 7507,
+      "imports": [
+        {
+          "path": "obsidian",
+          "kind": "import-statement",
+          "external": true
+        },
+        {
+          "path": "src/types.ts",
+          "kind": "import-statement",
+          "original": "../types"
+        },
+        {
+          "path": "src/utils.ts",
+          "kind": "import-statement",
+          "original": "../utils"
+        },
+        {
+          "path": "src/utils/outline.ts",
+          "kind": "import-statement",
+          "original": "../utils/outline"
+        },
+        {
+          "path": "src/modals/task-preview-modal.ts",
+          "kind": "import-statement",
+          "original": "./task-preview-modal"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/modals/outline-edit-task-modal.ts": {
+      "bytes": 13175,
+      "imports": [
+        {
+          "path": "obsidian",
+          "kind": "import-statement",
+          "external": true
+        },
+        {
+          "path": "src/types.ts",
+          "kind": "import-statement",
+          "original": "../types"
+        },
+        {
+          "path": "src/utils.ts",
+          "kind": "import-statement",
+          "original": "../utils"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/widgets/dashboard-widget.ts": {
+      "bytes": 56206,
+      "imports": [
+        {
+          "path": "obsidian",
+          "kind": "import-statement",
+          "external": true
+        },
+        {
+          "path": "../types",
+          "kind": "import-statement",
+          "external": true
+        },
+        {
+          "path": "src/utils.ts",
+          "kind": "import-statement",
+          "original": "../utils"
+        },
+        {
+          "path": "src/utils/scheduler.ts",
+          "kind": "import-statement",
+          "original": "../utils/scheduler"
+        },
+        {
+          "path": "src/utils/outline.ts",
+          "kind": "import-statement",
+          "original": "../utils/outline"
+        },
+        {
+          "path": "src/modals/outline-management-modal.ts",
+          "kind": "import-statement",
+          "original": "../modals/outline-management-modal"
+        },
+        {
+          "path": "src/modals/outline-add-task-modal.ts",
+          "kind": "import-statement",
+          "original": "../modals/outline-add-task-modal"
+        },
+        {
+          "path": "src/modals/outline-edit-task-modal.ts",
+          "kind": "import-statement",
+          "original": "../modals/outline-edit-task-modal"
+        },
+        {
+          "path": "src/ui/shared-ui.ts",
+          "kind": "import-statement",
+          "original": "../ui/shared-ui"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/main.ts": {
+      "bytes": 15909,
+      "imports": [
+        {
+          "path": "obsidian",
+          "kind": "import-statement",
+          "external": true
+        },
+        {
+          "path": "src/types.ts",
+          "kind": "import-statement",
+          "original": "./types"
+        },
+        {
+          "path": "src/utils.ts",
+          "kind": "import-statement",
+          "original": "./utils"
+        },
+        {
+          "path": "src/utils/scheduler.ts",
+          "kind": "import-statement",
+          "original": "./utils/scheduler"
+        },
+        {
+          "path": "src/settings.ts",
+          "kind": "import-statement",
+          "original": "./settings"
+        },
+        {
+          "path": "src/modals/add-content-modal.ts",
+          "kind": "import-statement",
+          "original": "./modals/add-content-modal"
+        },
+        {
+          "path": "src/views/ebb-view.ts",
+          "kind": "import-statement",
+          "original": "./views/ebb-view"
+        },
+        {
+          "path": "src/widgets/dashboard-widget.ts",
+          "kind": "import-statement",
+          "original": "./widgets/dashboard-widget"
+        }
+      ],
+      "format": "esm"
+    }
+  },
+  "outputs": {
+    "main.js": {
+      "imports": [
+        {
+          "path": "obsidian",
+          "kind": "require-call",
+          "external": true
+        },
+        {
+          "path": "obsidian",
+          "kind": "require-call",
+          "external": true
+        },
+        {
+          "path": "obsidian",
+          "kind": "require-call",
+          "external": true
+        },
+        {
+          "path": "obsidian",
+          "kind": "require-call",
+          "external": true
+        },
+        {
+          "path": "obsidian",
+          "kind": "require-call",
+          "external": true
+        },
+        {
+          "path": "obsidian",
+          "kind": "require-call",
+          "external": true
+        },
+        {
+          "path": "obsidian",
+          "kind": "require-call",
+          "external": true
+        },
+        {
+          "path": "obsidian",
+          "kind": "require-call",
+          "external": true
+        },
+        {
+          "path": "obsidian",
+          "kind": "require-call",
+          "external": true
+        },
+        {
+          "path": "obsidian",
+          "kind": "require-call",
+          "external": true
+        },
+        {
+          "path": "obsidian",
+          "kind": "require-call",
+          "external": true
+        },
+        {
+          "path": "obsidian",
+          "kind": "require-call",
+          "external": true
+        },
+        {
+          "path": "obsidian",
+          "kind": "require-call",
+          "external": true
+        },
+        {
+          "path": "obsidian",
+          "kind": "require-call",
+          "external": true
+        },
+        {
+          "path": "obsidian",
+          "kind": "require-call",
+          "external": true
+        }
+      ],
+      "exports": [],
+      "entryPoint": "src/main.ts",
+      "inputs": {
+        "src/main.ts": {
+          "bytesInOutput": 9206
+        },
+        "src/types.ts": {
+          "bytesInOutput": 1109
+        },
+        "src/utils.ts": {
+          "bytesInOutput": 2128
+        },
+        "src/utils/scheduler.ts": {
+          "bytesInOutput": 5717
+        },
+        "src/settings.ts": {
+          "bytesInOutput": 6747
+        },
+        "src/modals/add-content-modal.ts": {
+          "bytesInOutput": 4481
+        },
+        "src/modals/task-preview-modal.ts": {
+          "bytesInOutput": 4469
+        },
+        "src/views/ebb-view.ts": {
+          "bytesInOutput": 24298
+        },
+        "src/views/inbox-panel.ts": {
+          "bytesInOutput": 13768
+        },
+        "src/ui/shared-ui.ts": {
+          "bytesInOutput": 15962
+        },
+        "src/modals/round-manager-modal.ts": {
+          "bytesInOutput": 14406
+        },
+        "src/utils/round-manager.ts": {
+          "bytesInOutput": 2131
+        },
+        "src/widgets/dashboard-widget.ts": {
+          "bytesInOutput": 32619
+        },
+        "src/utils/outline.ts": {
+          "bytesInOutput": 4143
+        },
+        "src/modals/outline-management-modal.ts": {
+          "bytesInOutput": 14021
+        },
+        "src/modals/outline-add-task-modal.ts": {
+          "bytesInOutput": 4353
+        },
+        "src/modals/outline-edit-task-modal.ts": {
+          "bytesInOutput": 7092
+        }
+      },
+      "bytes": 167077
+    }
+  }
+}
