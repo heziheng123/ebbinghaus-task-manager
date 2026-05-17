@@ -1,7 +1,7 @@
 {
 	"id": "ebbinghaus-task-manager",
 	"name": "Ebbinghaus Task Manager",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"minAppVersion": "0.15.0",
 	"description": "基于艾宾浩斯遗忘曲线的复习任务管理器。",
 	"author": "zihenghe",
